@@ -26,10 +26,14 @@ Exactly four lines, 89 words, 488 characters — inside the 120-word / 800-chara
 
 ```sh
 python3 main.py   # writes /output/entry.txt
+OUTPUT_DIR=/tmp/out python3 main.py   # writes to a different directory
 ```
 
 No dependencies, no network, no input — `main.py` writes the fixed pitch text
-deterministically, so every run produces byte-identical output.
+deterministically, so every run produces byte-identical output. Before
+writing, it validates the pitch against the 120-word / 800-character /
+four-line gate and fails loudly if the gate ever breaks, so a bad pitch
+never produces an output file.
 
 ## Entry
 
